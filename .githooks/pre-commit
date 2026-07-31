@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Pre-commit: the same syntax check, PHPCS run and test suite that CI runs.
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+if [[ ! -x vendor/bin/phpcs ]]; then
+  echo "pre-commit: vendor/bin/phpcs not found. Run: composer install" >&2
+  exit 1
+fi
+
+echo "pre-commit: PHP syntax..."
+php -l external-markdown.php >/dev/null
+
+echo "pre-commit: PHPCS..."
+if ! vendor/bin/phpcs; then
+  cat >&2 <<'EOF'
+
+pre-commit: PHPCS found violations. Fix them before committing.
+
+  composer lint:fix         # or: vendor/bin/phpcbf
+  composer lint             # re-check
+  git add <fixed files>     # re-stage, then commit again
+
+EOF
+  exit 1
+fi
+
+echo "pre-commit: PHPUnit..."
+if ! vendor/bin/phpunit --no-coverage; then
+  echo >&2
+  echo "pre-commit: tests failed. Fix them before committing." >&2
+  exit 1
+fi

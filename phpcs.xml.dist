@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<ruleset name="External Markdown">
+    <description>Coding standards for the External Markdown plugin</description>
+
+    <file>external-markdown.php</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+
+    <arg name="basepath" value="."/>
+    <arg name="extensions" value="php"/>
+    <arg name="parallel" value="8"/>
+    <arg value="s"/>
+    <arg value="p"/>
+    <!-- Fail on warnings as well as errors so the baseline stays intentional. -->
+    <arg name="warning-severity" value="5"/>
+    <arg name="error-severity" value="5"/>
+
+    <config name="minimum_supported_wp_version" value="4.7"/>
+
+    <!--
+      The "Requires PHP" floor is verified by running the test suite against
+      every supported version in CI, not statically: the newest PHPCompatibility
+      release predates PHP 8 and cannot see PHP 8 syntax.
+    -->
+    <config name="testVersion" value="7.4-"/>
+
+    <!--
+      Keep the WordPress rules that catch risky patterns. Style rules that
+      disagree with this file's two-space indentation are excluded rather than
+      reformatting the whole plugin.
+    -->
+    <rule ref="WordPress">
+        <!-- Formatting and layout -->
+        <exclude name="Generic.WhiteSpace.DisallowSpaceIndent"/>
+        <exclude name="Generic.WhiteSpace.ScopeIndent"/>
+        <exclude name="Generic.WhiteSpace.ArbitraryParenthesesSpacing"/>
+        <exclude name="Generic.Functions.OpeningFunctionBraceKernighanRitchie"/>
+        <exclude name="WordPress.WhiteSpace.CastStructureSpacing"/>
+        <exclude name="Generic.Formatting.MultipleStatementAlignment"/>
+        <exclude name="Generic.Functions.FunctionCallArgumentSpacing"/>
+        <exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+        <exclude name="Universal.WhiteSpace.PrecisionAlignment"/>
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+        <exclude name="NormalizedArrays.Arrays.ArrayBraceSpacing"/>
+        <exclude name="WordPress.Arrays.MultipleStatementAlignment"/>
+        <exclude name="WordPress.Arrays.ArrayIndentation"/>
+        <exclude name="WordPress.Arrays.ArrayDeclarationSpacing"/>
+        <exclude name="WordPress.WhiteSpace.ControlStructureSpacing"/>
+        <exclude name="WordPress.WhiteSpace.OperatorSpacing"/>
+        <exclude name="WordPress.PHP.YodaConditions"/>
+        <exclude name="PEAR.Functions.FunctionCallSignature"/>
+        <exclude name="PSR2.Methods.FunctionCallSignature"/>
+        <exclude name="Squiz.Functions.MultiLineFunctionDeclaration"/>
+        <exclude name="Squiz.Functions.FunctionDeclarationArgumentSpacing"/>
+        <exclude name="Squiz.Commenting.FileComment"/>
+        <exclude name="Squiz.Commenting.InlineComment"/>
+        <exclude name="Generic.Commenting.DocComment"/>
+
+        <!-- The plugin is a single file named after its slug. -->
+        <exclude name="WordPress.Files.FileName"/>
+    </rule>
+
+    <!-- Everything global in this plugin carries the same prefix. -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="external_markdown"/>
+                <element value="EXTERNAL_MARKDOWN"/>
+            </property>
+        </properties>
+    </rule>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="external-markdown"/>
+            </property>
+        </properties>
+    </rule>
+</ruleset>
